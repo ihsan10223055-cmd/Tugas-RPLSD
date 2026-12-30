@@ -17,7 +17,7 @@ export default function Kendaraan() {
 
   async function jalankan(query) {
     const { error } = await query
-    setPesan(error ? error.message : 'Tersimpan')
+    setPesan(error?.code === '23503' ? 'Tidak bisa dihapus: sudah dipakai dalam transaksi' : error ? error.message : 'Berhasil')
     muat()
   }
 
