@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
 import { supabase, berbayar } from './supabase'
-
+import Area from './Area'
+import Kendaraan from './Kendaraan'
+import Transaksi from './Transaksi'
 export default function App() {
   const [akun, setAkun] = useState(null)
   const [pesan, setPesan] = useState('')
+  const [versi, setVersi] = useState(0)
 
   async function muatAkun(user) {
     if (!user) return setAkun(null)
@@ -42,6 +45,9 @@ export default function App() {
         <>
           <p>Halo, {akun.nama} ({akun.peran})</p>
           <button onClick={keluar}>Keluar</button>
+          <Transaksi petugas={akun.peran === 'petugas'} onUbah={() => setVersi(v => v + 1)} />
+          <Area key={versi} admin={akun.peran === 'admin'} />
+          {akun.peran === 'admin' && <Kendaraan />}
         </>
       ) : (
         <form onSubmit={masuk}>
