@@ -3,6 +3,7 @@ import { supabase, berbayar } from './supabase'
 import Area from './Area'
 import Kendaraan from './Kendaraan'
 import Transaksi from './Transaksi'
+import Laporan from './Laporan'
 export default function App() {
   const [akun, setAkun] = useState(null)
   const [pesan, setPesan] = useState('')
@@ -47,6 +48,7 @@ export default function App() {
           <button onClick={keluar}>Keluar</button>
           <Transaksi petugas={akun.peran === 'petugas'} onUbah={() => setVersi(v => v + 1)} />
           <Area key={versi} admin={akun.peran === 'admin'} />
+          {berbayar && akun.peran === 'admin' && <Laporan />}
           {akun.peran === 'admin' && <Kendaraan />}
         </>
       ) : (
