@@ -71,6 +71,7 @@ export default function Kendaraan() {
           {p.kendaraan.map(k => (
             <p key={k.plat_nomor}>
               {k.plat_nomor} - {k.jenis} {k.merk}{' '}
+<button onClick={() => { const merk = prompt('Merk baru', k.merk); if (merk !== null) jalankan(supabase.from('kendaraan').update({ merk }).eq('plat_nomor', k.plat_nomor)) }}>Ubah merk</button>{' '}
               <button onClick={() => hapus('kendaraan', 'plat_nomor', k.plat_nomor)}>Hapus</button>
             </p>
           ))}

@@ -73,6 +73,7 @@ export default function Area({ admin }) {
           {a.slot_parkir.map(s => (
             <p key={s.id}>
               {s.nomor_slot} ({s.status}){' '}
+{admin && <button onClick={() => { const nomor_slot = prompt('Nomor slot baru', s.nomor_slot); if (nomor_slot) jalankan(supabase.from('slot_parkir').update({ nomor_slot }).eq('id', s.id)) }}>Ubah</button>}{' '}
               {admin && <button onClick={() => hapus('slot_parkir', 'id', s.id)}>Hapus</button>}
             </p>
           ))}
