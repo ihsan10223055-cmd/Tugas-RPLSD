@@ -13,8 +13,8 @@ Tugas 2 RPLSD - Kelompok 2, Informatika STT Cipasung
 ## Link Produk
 | Konfigurasi | Link |
 |---|---|
-| Parkir Gratis | (menyusul) |
-| Parkir Berbayar | (menyusul) |
+| Parkir Gratis | https://parkir-kampus-gratis.vercel.app |
+| Parkir Berbayar | https://tugas-rplsd.vercel.app |
 
 ## Dokumentasi
 - SRS ada di folder `docs/`
