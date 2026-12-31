@@ -9,7 +9,7 @@ import Akun from './Akun'
 export default function App() {
   const [akun, setAkun] = useState(null)
   const [pesan, setPesan] = useState('')
-  const [versi, setVersi] = useState(0)
+  const [tab, setTab] = useState('Parkir')
 
   async function muatAkun(user) {
     if (!user) return setAkun(null)
@@ -32,36 +32,53 @@ export default function App() {
       email: f.get('email'),
       password: f.get('sandi'),
     })
-    if (error) return setPesan(error.message)
+    if (error) return setPesan('Email atau sandi salah')
     muatAkun(data.user)
   }
 
   async function keluar() {
     await supabase.auth.signOut()
     setAkun(null)
+    setTab('Parkir')
   }
 
+  const admin = akun?.peran === 'admin'
+  const menu = ['Parkir', 'Area']
+  if (admin) menu.push('Data', ...(berbayar ? ['Laporan'] : []), 'Akun')
+
+  if (!akun) return (
+    <main className="login">
+      <form onSubmit={masuk}>
+        <div className="logo">🅿️</div>
+        <h1>Parkir Kampus</h1>
+        <span className="label">{berbayar ? 'Berbayar' : 'Gratis'}</span>
+        <input name="email" type="email" placeholder="Email" required />
+        <input name="sandi" type="password" placeholder="Sandi" required />
+        <button>Masuk</button>
+        <p>{pesan}</p>
+      </form>
+    </main>
+  )
+
   return (
-    <main style={{ padding: 24 }}>
-      <h2>Parkir Kampus {berbayar ? 'Berbayar' : 'Gratis'}</h2>
-      {akun ? (
-        <>
-          <p>Halo, {akun.nama} ({akun.peran})</p>
-          <button onClick={keluar}>Keluar</button>
-          <Transaksi petugas={akun.peran === 'petugas'} onUbah={() => setVersi(v => v + 1)} />
-          <Area key={versi} admin={akun.peran === 'admin'} />
-          {akun.peran === 'admin' && <Kendaraan />}
-          {berbayar && akun.peran === 'admin' && <Laporan />}
-          {akun.peran === 'admin' && <Akun />}
-        </>
-      ) : (
-        <form onSubmit={masuk}>
-          <p><input name="email" type="email" placeholder="Email" required /></p>
-          <p><input name="sandi" type="password" placeholder="Sandi" required /></p>
-          <button>Masuk</button>
-        </form>
-      )}
-      <p>{pesan}</p>
+    <main>
+      <header>
+        <div>
+          <h1>🅿️ Parkir Kampus <span className="label">{berbayar ? 'Berbayar' : 'Gratis'}</span></h1>
+          <small>Halo, {akun.nama} ({akun.peran})</small>
+        </div>
+        <button onClick={keluar}>Keluar</button>
+      </header>
+      <nav>
+        {menu.map(m => (
+          <button key={m} className={tab === m ? 'aktif' : ''} onClick={() => setTab(m)}>{m}</button>
+        ))}
+      </nav>
+      {tab === 'Parkir' && <Transaksi petugas={akun.peran === 'petugas'} onUbah={() => {}} />}
+      {tab === 'Area' && <Area admin={admin} />}
+      {tab === 'Data' && <Kendaraan />}
+      {tab === 'Laporan' && <Laporan />}
+      {tab === 'Akun' && <Akun />}
     </main>
   )
 }
